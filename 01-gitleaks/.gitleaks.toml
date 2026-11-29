@@ -1,0 +1,10 @@
+title = "secscan-lab gitleaks config"
+
+[extend]
+useDefault = true   # keep all built-in rules
+
+[[rules]]
+id = "acme-internal-token"
+description = "ACME internal token"
+regex = '''ACME-[A-Z0-9]{16}'''
+keywords = ["acme-"]

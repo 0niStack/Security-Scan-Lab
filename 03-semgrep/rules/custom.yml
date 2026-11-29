@@ -1,0 +1,11 @@
+rules:
+  - id: lab-sqli-fstring
+    languages: [python]
+    severity: ERROR
+    message: SQL query built with an f-string. Use parameterized queries (execute(sql, params)).
+    pattern: $DB.execute(f"...")
+  - id: lab-debug-true
+    languages: [python]
+    severity: WARNING
+    message: Flask debug mode enabled. Never run debug=True in production.
+    pattern: $APP.run(..., debug=True, ...)
